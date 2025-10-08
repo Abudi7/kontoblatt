@@ -2,6 +2,7 @@
   "name": "kontoblatt-invoice-app",
   "version": "1.0.0",
   "description": "Customer Invoice Application with 1Tool API",
+  "homepage": "https://abudi7.github.io/kontoblatt",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -28,7 +29,9 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build"
   },
   "eslintConfig": {
     "extends": [
@@ -56,6 +59,7 @@
     "assert": "^2.1.0",
     "buffer": "^6.0.3",
     "crypto-browserify": "^3.12.1",
+    "gh-pages": "^6.3.0",
     "https-browserify": "^1.0.0",
     "process": "^0.11.10",
     "stream-browserify": "^3.0.0",
