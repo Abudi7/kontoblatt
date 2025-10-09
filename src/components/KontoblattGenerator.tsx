@@ -169,7 +169,7 @@ const KontoblattGenerator: React.FC<KontoblattGeneratorProps> = ({
 
       y += 10;
       addText('EB-Saldo', pageWidth - 60, y, 9, 'normal', 'left');
-      addText('Nettoumsatz', pageWidth - 30, y, 9, 'normal', 'left');
+      addText('Bruttoumsatz', pageWidth - 30, y, 9, 'normal', 'left');
       y += 5;
       addText('0,00', pageWidth - 60, y, 9, 'normal', 'left');
       addText(formatCurrency(totalAmount), pageWidth - 30, y, 9, 'normal', 'left');
@@ -180,7 +180,7 @@ const KontoblattGenerator: React.FC<KontoblattGeneratorProps> = ({
       doc.rect(marginLeft, y, pageWidth - marginLeft - marginRight, 14, 'F');
       addText(`${customer.id || ''} ${customer.name || ''}`, marginLeft + 3, y + 5, 10, 'bold');
       addText(customer.address || '', marginLeft + 3, y + 10, 9);
-      addText('Zahlungs Ziel 30', pageWidth / 2 + 25, y + 8, 10, 'bold', 'center');
+      addText(' ', pageWidth / 2 + 25, y + 8, 10, 'bold', 'center');
       y += 22;
 
       // ================= TABLE HEADER =================
@@ -197,7 +197,7 @@ const KontoblattGenerator: React.FC<KontoblattGeneratorProps> = ({
       };
 
       addText('Rechnungs-ID', cols.id, y + 5, 9, 'bold', 'center');
-      addText('Datum', cols.date, y + 5, 9, 'bold', 'center');
+      addText('Datum-RE', cols.date, y + 5, 9, 'bold', 'center');
       addText('Status', cols.status, y + 5, 9, 'bold', 'center');
       addText('Betrag', cols.amount, y + 5, 9, 'bold', 'center');
       addText('Kundennummer', cols.invoiceNumber, y + 5, 9, 'bold', 'center');
