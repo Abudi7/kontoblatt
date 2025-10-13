@@ -135,13 +135,17 @@ const KontoblattGenerator: React.FC<KontoblattGeneratorProps> = ({
         0
       );
 
-      // ================= HEADER =================
+      // ================= HEADER SECTION =================
+      // Company information displayed at top-left of the document
+      // This includes company name, registration number, and address
       addText('HEROSAN Healthcare GmbH (225018 2025/01)', marginLeft, y, 10, 'bold');
       y += 5;
       addText('Grazer Straße 9', marginLeft, y, 9);
       y += 5;
       addText('8434 Tillmitsch', marginLeft, y, 9);
 
+      // Document title and date range (displayed at top-right)
+      // Shows "Kontoblatt" title, current date, and invoice date range
       y = 15;
       addText('Kontoblatt', pageWidth - marginRight, y, 18, 'bold', 'right');
       y += 6;
@@ -167,6 +171,7 @@ const KontoblattGenerator: React.FC<KontoblattGeneratorProps> = ({
         'right'
       );
 
+      // Financial summary section (EB-Saldo = Opening Balance, Bruttoumsatz = Gross Revenue)
       y += 10;
       addText('EB-Saldo', pageWidth - 60, y, 9, 'normal', 'left');
       addText('Bruttoumsatz', pageWidth - 30, y, 9, 'normal', 'left');
@@ -176,6 +181,8 @@ const KontoblattGenerator: React.FC<KontoblattGeneratorProps> = ({
       y += 15;
 
       // ================= CUSTOMER INFO BAR =================
+      // Gray background bar with customer identification and address
+      // This section displays the customer's ID, name, and address prominently
       doc.setFillColor(242, 242, 242);
       doc.rect(marginLeft, y, pageWidth - marginLeft - marginRight, 14, 'F');
       addText(`${customer.id || ''} ${customer.name || ''}`, marginLeft + 3, y + 5, 10, 'bold');
@@ -184,6 +191,12 @@ const KontoblattGenerator: React.FC<KontoblattGeneratorProps> = ({
       y += 22;
 
       // ================= TABLE HEADER =================
+      // Define table structure with 5 columns:
+      // 1. Rechnungs-ID (Invoice ID)
+      // 2. Datum-RE (Invoice Date)
+      // 3. Status (Payment Status)
+      // 4. Betrag (Amount)
+      // 5. Kundennummer (Customer Number)
       const tableWidth = pageWidth - marginLeft - marginRight;
       const colWidth = tableWidth / 5;
       const colStart = marginLeft;
@@ -204,9 +217,20 @@ const KontoblattGenerator: React.FC<KontoblattGeneratorProps> = ({
       y += 10;
 
       // ================= TABLE ROWS =================
+      // Iterate through sorted invoices and display each row
+      // Features:
+      // - Skip cancelled invoices (is_cancelled = true)
+      // - Automatic pagination when reaching bottom of page
+      // - Alternating row colors for better readability
+      // - Special handling for credit notes (IDs starting with "GS")
+      // - Color-coded payment status (green = paid, red = unpaid)
       let tableTotalAmount = 0;
 
       sortedInvoices.forEach((inv, i) => {
+        // Skip cancelled invoices - they should not appear in the statement
+        if (inv.is_cancelled) return;
+
+        // Add new page if we're near the bottom
         if (y > pageHeight - 40) {
           doc.addPage();
           y = 20;
@@ -218,7 +242,7 @@ const KontoblattGenerator: React.FC<KontoblattGeneratorProps> = ({
         const invoiceId = inv.id;
         const invoiceNumber = inv.invoice_number || inv.customer_number || inv.id;
 
-        // Alternate row color
+        // Alternate row background color for better readability
         if (i % 2 === 0) {
           doc.setFillColor(248, 248, 248);
           doc.rect(marginLeft, y - 3, tableWidth, 6, 'F');
@@ -227,20 +251,36 @@ const KontoblattGenerator: React.FC<KontoblattGeneratorProps> = ({
         addText(invoiceId, cols.id, y, 8, 'normal', 'center');
         addText(formatDate(invDate), cols.date, y, 8, 'normal', 'center');
 
-        const statusText = isPaid ? 'bezahlt' : 'nicht bezahlt';
+        // Status display logic with special case for credit notes (GS prefix)
+        // Credit notes (Gutschriften) starting with "GS" show no status text
+        // Regular invoices show "bezahlt" (paid) or "nicht bezahlt" (unpaid)
+        const statusText =
+          invoiceId && invoiceId.toString().startsWith('GS')
+            ? '' // No status display for credit notes
+            : isPaid
+            ? 'bezahlt'
+            : 'nicht bezahlt';
+
         const statusColor = isPaid ? [34, 197, 94] : [239, 68, 68];
 
+        // Draw colored status badge
         doc.setFillColor(statusColor[0], statusColor[1], statusColor[2]);
         const buttonWidth = 30;
         const buttonHeight = 4;
         const buttonX = cols.status - buttonWidth / 2;
         const buttonY = y - 2;
         doc.roundedRect(buttonX, buttonY, buttonWidth, buttonHeight, 1, 1, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(7);
-        const textWidth = doc.getTextWidth(statusText);
-        const textX = cols.status - textWidth / 2;
-        doc.text(statusText, textX, y + 1);
+
+        // Display status text only if present (not for credit notes)
+        if (statusText) {
+          doc.setTextColor(255, 255, 255);
+          doc.setFontSize(7);
+          const textWidth = doc.getTextWidth(statusText);
+          const textX = cols.status - textWidth / 2;
+          doc.text(statusText, textX, y + 1);
+        }
+
+        // Reset text color to black for remaining content
         doc.setTextColor(0, 0, 0);
         doc.setFontSize(8);
 
@@ -251,27 +291,36 @@ const KontoblattGenerator: React.FC<KontoblattGeneratorProps> = ({
         y += 6;
       });
 
-      // ================= TOTALS =================
+
+      // ================= TOTALS SECTION =================
+      // Display summary row with:
+      // - Total amount (SUMME) of all invoices
+      // - Total count of invoices
+      // Separated from table data by a bold horizontal line
       y += 5;
       
-      // Draw line above totals
-doc.setLineWidth(0.8);
-doc.line(marginLeft, y - 2, pageWidth - marginRight, y - 2);
+      // Draw separator line above totals
+      doc.setLineWidth(0.8);
+      doc.line(marginLeft, y - 2, pageWidth - marginRight, y - 2);
 
-// 🧩 Add some space below the line
-y += 4; // increase spacing (try 3–5 for your taste)
+      // Add spacing below the line for better visual separation
+      y += 4;
 
-// Totals text below the line
-addText('SUMME', cols.id, y, 9, 'bold', 'center');
-addText('', cols.date, y, 9, 'bold', 'center');
-addText('', cols.status, y, 9, 'bold', 'center');
-addText(formatCurrency(tableTotalAmount), cols.amount, y, 9, 'bold', 'center');
-addText(`${invoicesArray.length} Rechnungen`, cols.invoiceNumber, y, 9, 'bold', 'center');
+      // Display totals row
+      addText('SUMME', cols.id, y, 9, 'bold', 'center');
+      addText('', cols.date, y, 9, 'bold', 'center');
+      addText('', cols.status, y, 9, 'bold', 'center');
+      addText(formatCurrency(tableTotalAmount), cols.amount, y, 9, 'bold', 'center');
+      addText(`${invoicesArray.length} Rechnungen`, cols.invoiceNumber, y, 9, 'bold', 'center');
 
-y += 10;
+      y += 10;
 
 
-      // ================= FOOTER =================
+      // ================= FOOTER SECTION =================
+      // Document footer with company contact information
+      // Positioned at the bottom of each page with:
+      // - Left side: Company name and physical address
+      // - Right side: Website information
       y = pageHeight - 20;
       doc.setLineWidth(0.5);
       doc.line(marginLeft, y, pageWidth - marginRight, y);
