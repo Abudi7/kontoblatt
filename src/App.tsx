@@ -42,6 +42,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import InvoiceTable from './components/InvoiceTable';
 import KontoblattGenerator from './components/KontoblattGenerator';
 import ContactsTable from './components/ContactsTable';
+import HeroSlider from './components/HeroSlider';
 import { Customer, Invoice, InvoiceFilters, OneToolAPI } from './services/api';
 
 const theme = createTheme({
@@ -568,186 +569,14 @@ function App() {
         >
           {loading && <LinearProgress sx={{ mb: 2 }} />}
 
-          {/* Modern Business Dashboard Stats */}
-          <Grid container spacing={3} sx={{ mb: 4 }}>
-            <Grid item xs={12} sm={6} md={3}>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-              >
-                <Card sx={{ 
-                  background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
-                  border: '1px solid #e2e8f0',
-                  boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
-                  position: 'relative',
-                  overflow: 'hidden'
-                }}>
-                  <CardContent sx={{ p: 3 }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <Box>
-                        <Typography variant="h3" sx={{ fontWeight: 800, color: '#1e293b', mb: 0.5 }}>
-                          {stats.totalCustomers > 0 ? stats.totalCustomers.toLocaleString() : 'Search'}
-                        </Typography>
-                        <Typography variant="h6" sx={{ color: '#64748b', fontWeight: 600, mb: 1 }}>
-                          Kunden-Suche
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: '#94a3b8' }}>
-                          Kontakte per E-Mail finden
-                        </Typography>
-                      </Box>
-                      <Box sx={{
-                        width: 60,
-                        height: 60,
-                        borderRadius: '50%',
-                        background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)'
-                      }}>
-                        <PeopleIcon sx={{ color: 'white', fontSize: 28 }} />
-                      </Box>
-                    </Box>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </Grid>
-
-            <Grid item xs={12} sm={6} md={3}>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-              >
-                <Card sx={{ 
-                  background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
-                  border: '1px solid #e2e8f0',
-                  boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
-                  position: 'relative',
-                  overflow: 'hidden'
-                }}>
-                  <CardContent sx={{ p: 3 }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <Box>
-                        <Typography variant="h3" sx={{ fontWeight: 800, color: '#1e293b', mb: 0.5 }}>
-                          {stats.totalInvoices > 0 ? stats.totalInvoices.toLocaleString() : 'Select'}
-                        </Typography>
-                        <Typography variant="h6" sx={{ color: '#64748b', fontWeight: 600, mb: 1 }}>
-                          Invoice Display
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: '#94a3b8' }}>
-                          Select contact to view
-                        </Typography>
-                      </Box>
-                      <Box sx={{
-                        width: 60,
-                        height: 60,
-                        borderRadius: '50%',
-                        background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)'
-                      }}>
-                        <ReceiptIcon sx={{ color: 'white', fontSize: 28 }} />
-                      </Box>
-                    </Box>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </Grid>
-
-            <Grid item xs={12} sm={6} md={3}>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-              >
-                <Card sx={{ 
-                  background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
-                  border: '1px solid #e2e8f0',
-                  boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
-                  position: 'relative',
-                  overflow: 'hidden'
-                }}>
-                  <CardContent sx={{ p: 3 }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <Box>
-                        <Typography variant="h3" sx={{ fontWeight: 800, color: '#1e293b', mb: 0.5 }}>
-                          {stats.totalAmount > 0 ? `€${stats.totalAmount.toLocaleString()}` : '€0'}
-                        </Typography>
-                        <Typography variant="h6" sx={{ color: '#64748b', fontWeight: 600, mb: 1 }}>
-                          Total Amount
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: '#94a3b8' }}>
-                          Invoice value
-                        </Typography>
-                      </Box>
-                      <Box sx={{
-                        width: 60,
-                        height: 60,
-                        borderRadius: '50%',
-                        background: 'linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)',
-                        boxShadow: '0 4px 12px rgba(30, 64, 175, 0.3)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        border: 'none'
-                      }}>
-                        <MoneyIcon sx={{ color: 'white', fontSize: 28 }} />
-                      </Box>
-                    </Box>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </Grid>
-
-            <Grid item xs={12} sm={6} md={3}>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-              >
-                <Card sx={{ 
-                  background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
-                  border: '1px solid #e2e8f0',
-                  boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
-                  position: 'relative',
-                  overflow: 'hidden'
-                }}>
-                  <CardContent sx={{ p: 3 }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <Box>
-                        <Typography variant="h3" sx={{ fontWeight: 800, color: '#1e293b', mb: 0.5 }}>
-                          {stats.totalInvoices > 0 ? Math.round((stats.paidInvoices / stats.totalInvoices) * 100) : 0}%
-                        </Typography>
-                        <Typography variant="h6" sx={{ color: '#64748b', fontWeight: 600, mb: 1 }}>
-                          Payment Rate
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: '#94a3b8' }}>
-                          {stats.totalInvoices > 0 ? `${stats.paidInvoices.toLocaleString()} / ${stats.totalInvoices.toLocaleString()}` : 'Select contact to view'}
-                        </Typography>
-                      </Box>
-                      <Box sx={{
-                        width: 60,
-                        height: 60,
-                        borderRadius: '50%',
-                        background: 'linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)',
-                        boxShadow: '0 4px 12px rgba(30, 64, 175, 0.3)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        border: 'none'
-                      }}>
-                        <TrendingUpIcon sx={{ color: 'white', fontSize: 28 }} />
-                      </Box>
-                    </Box>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </Grid>
-          </Grid>
+          {/* Hero Slider */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+          >
+            <HeroSlider />
+          </motion.div>
 
           {/* Modern Status Alert */}
           <motion.div
