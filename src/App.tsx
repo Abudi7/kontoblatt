@@ -43,6 +43,7 @@ import InvoiceTable from './components/InvoiceTable';
 import KontoblattGenerator from './components/KontoblattGenerator';
 import ContactsTable from './components/ContactsTable';
 import HeroSlider from './components/HeroSlider';
+import TopProducts from './components/TopProducts';
 import { Customer, Invoice, InvoiceFilters, OneToolAPI } from './services/api';
 
 const theme = createTheme({
@@ -326,6 +327,7 @@ function App() {
   const [filters, setFilters] = useState<InvoiceFilters>({});
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState('dashboard');
   const [stats, setStats] = useState({
     totalCustomers: 0,
     totalInvoices: 0,
@@ -424,9 +426,11 @@ function App() {
       <List sx={{ px: 2, py: 2 }}>
         <ListItem 
           button 
+          onClick={() => setCurrentPage('dashboard')}
           sx={{ 
             borderRadius: 2, 
             mb: 1,
+            backgroundColor: currentPage === 'dashboard' ? 'rgba(37, 99, 235, 0.12)' : 'transparent',
             '&:hover': { 
               backgroundColor: 'rgba(37, 99, 235, 0.08)' 
             }
@@ -440,9 +444,11 @@ function App() {
         </ListItem>
         <ListItem 
           button 
+          onClick={() => setCurrentPage('customers')}
           sx={{ 
             borderRadius: 2, 
             mb: 1,
+            backgroundColor: currentPage === 'customers' ? 'rgba(37, 99, 235, 0.12)' : 'transparent',
             '&:hover': { 
               backgroundColor: 'rgba(37, 99, 235, 0.08)' 
             }
@@ -456,9 +462,11 @@ function App() {
         </ListItem>
         <ListItem 
           button 
+          onClick={() => setCurrentPage('invoices')}
           sx={{ 
             borderRadius: 2, 
             mb: 1,
+            backgroundColor: currentPage === 'invoices' ? 'rgba(37, 99, 235, 0.12)' : 'transparent',
             '&:hover': { 
               backgroundColor: 'rgba(37, 99, 235, 0.08)' 
             }
@@ -472,9 +480,29 @@ function App() {
         </ListItem>
         <ListItem 
           button 
+          onClick={() => setCurrentPage('top-products')}
           sx={{ 
             borderRadius: 2, 
             mb: 1,
+            backgroundColor: currentPage === 'top-products' ? 'rgba(37, 99, 235, 0.12)' : 'transparent',
+            '&:hover': { 
+              backgroundColor: 'rgba(37, 99, 235, 0.08)' 
+            }
+          }}
+        >
+          <ListItemIcon sx={{ color: 'primary.main' }}><TrendingUpIcon /></ListItemIcon>
+          <ListItemText 
+            primary="Top Products" 
+            primaryTypographyProps={{ fontWeight: 500 }}
+          />
+        </ListItem>
+        <ListItem 
+          button 
+          onClick={() => setCurrentPage('analytics')}
+          sx={{ 
+            borderRadius: 2, 
+            mb: 1,
+            backgroundColor: currentPage === 'analytics' ? 'rgba(37, 99, 235, 0.12)' : 'transparent',
             '&:hover': { 
               backgroundColor: 'rgba(37, 99, 235, 0.08)' 
             }
@@ -488,9 +516,11 @@ function App() {
         </ListItem>
         <ListItem 
           button 
+          onClick={() => setCurrentPage('settings')}
           sx={{ 
             borderRadius: 2, 
             mb: 1,
+            backgroundColor: currentPage === 'settings' ? 'rgba(37, 99, 235, 0.12)' : 'transparent',
             '&:hover': { 
               backgroundColor: 'rgba(37, 99, 235, 0.08)' 
             }
@@ -638,138 +668,173 @@ function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
             >
-              {/* Modern Contacts Table */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7 }}
-              >
-                <Card sx={{ 
-                  mb: 4,
-                  background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
-                  border: '1px solid #e2e8f0',
-                  boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'
-                }}>
-                  <Box sx={{ p: 4 }}>
-                    <Typography variant="h4" sx={{ 
-                      fontWeight: 700, 
-                      color: '#1e293b', 
-                      mb: 3,
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 2
-                    }}>
-                      <Box sx={{
-                        width: 40,
-                        height: 40,
-                        borderRadius: '50%',
-                        background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)'
-                      }}>
-                        <PeopleIcon sx={{ color: 'white', fontSize: 20 }} />
-                      </Box>
-                      Customer Management
-                    </Typography>
-                    <ContactsTable
-                      onContactSelect={handleCustomerSelect}
-                    />
-                  </Box>
-                </Card>
-              </motion.div>
-
-              {selectedCustomer && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.7 }}
-                >
-                  <Card sx={{ 
-                    mb: 4,
-                    background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
-                    border: '1px solid #e2e8f0',
-                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'
-                  }}>
-                    <Box sx={{ p: 4 }}>
-                      <Typography variant="h4" sx={{ 
-                        fontWeight: 700, 
-                        color: '#1e293b', 
-                        mb: 3,
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 2
-                      }}>
-                        <Box sx={{
-                          width: 40,
-                          height: 40,
-                          borderRadius: '50%',
-                          background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)'
-                        }}>
-                          <ReceiptIcon sx={{ color: 'white', fontSize: 20 }} />
-                        </Box>
-                        Invoice Management
-                      </Typography>
-                      <InvoiceTable
-                        customer={selectedCustomer}
-                        onInvoicesUpdate={handleInvoicesUpdate}
-                        filters={filters}
-                        onFiltersChange={handleFiltersChange}
-                      />
-                    </Box>
-                  </Card>
-                </motion.div>
+              {/* Top Products Page */}
+              {currentPage === 'top-products' && (
+                <TopProducts />
               )}
 
-              {selectedCustomer && invoices.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8 }}
-                >
-                  <Card sx={{ 
-                    mb: 4,
-                    background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
-                    border: '1px solid #e2e8f0',
-                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'
-                  }}>
-                    <Box sx={{ p: 4 }}>
-                      <Typography variant="h4" sx={{ 
-                        fontWeight: 700, 
-                        color: '#1e293b', 
-                        mb: 3,
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 2
-                      }}>
-                        <Box sx={{
-                          width: 40,
-                          height: 40,
-                          borderRadius: '50%',
-                          background: 'linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)',
-                        boxShadow: '0 4px 12px rgba(30, 64, 175, 0.3)',
+              {/* Dashboard Page */}
+              {currentPage === 'dashboard' && (
+                <>
+                  {/* Modern Contacts Table */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.7 }}
+                  >
+                    <Card sx={{ 
+                      mb: 4,
+                      background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+                      border: '1px solid #e2e8f0',
+                      boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'
+                    }}>
+                      <Box sx={{ p: 4 }}>
+                        <Typography variant="h4" sx={{ 
+                          fontWeight: 700, 
+                          color: '#1e293b', 
+                          mb: 3,
                           display: 'flex',
                           alignItems: 'center',
-                          justifyContent: 'center',
-                          border: 'none'
+                          gap: 2
                         }}>
-                          <AssessmentIcon sx={{ color: 'white', fontSize: 20 }} />
+                          <Box sx={{
+                            width: 40,
+                            height: 40,
+                            borderRadius: '50%',
+                            background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)'
+                          }}>
+                            <PeopleIcon sx={{ color: 'white', fontSize: 20 }} />
+                          </Box>
+                          Customer Management
+                        </Typography>
+                        <ContactsTable
+                          onContactSelect={handleCustomerSelect}
+                        />
+                      </Box>
+                    </Card>
+                  </motion.div>
+
+                  {selectedCustomer && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.7 }}
+                    >
+                      <Card sx={{ 
+                        mb: 4,
+                        background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+                        border: '1px solid #e2e8f0',
+                        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'
+                      }}>
+                        <Box sx={{ p: 4 }}>
+                          <Typography variant="h4" sx={{ 
+                            fontWeight: 700, 
+                            color: '#1e293b', 
+                            mb: 3,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 2
+                          }}>
+                            <Box sx={{
+                              width: 40,
+                              height: 40,
+                              borderRadius: '50%',
+                              background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)'
+                            }}>
+                              <ReceiptIcon sx={{ color: 'white', fontSize: 20 }} />
+                            </Box>
+                            Invoice Management
+                          </Typography>
+                          <InvoiceTable
+                            customer={selectedCustomer}
+                            onInvoicesUpdate={handleInvoicesUpdate}
+                            filters={filters}
+                            onFiltersChange={handleFiltersChange}
+                          />
                         </Box>
-                        Bericht-Generator
-                      </Typography>
-                      <KontoblattGenerator
-                        customer={selectedCustomer}
-                        invoices={invoices}
-                        filters={filters}
-                      />
-                    </Box>
-                  </Card>
-                </motion.div>
+                      </Card>
+                    </motion.div>
+                  )}
+
+                  {selectedCustomer && invoices.length > 0 && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.8 }}
+                    >
+                      <Card sx={{ 
+                        mb: 4,
+                        background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+                        border: '1px solid #e2e8f0',
+                        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'
+                      }}>
+                        <Box sx={{ p: 4 }}>
+                          <Typography variant="h4" sx={{ 
+                            fontWeight: 700, 
+                            color: '#1e293b', 
+                            mb: 3,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 2
+                          }}>
+                            <Box sx={{
+                              width: 40,
+                              height: 40,
+                              borderRadius: '50%',
+                              background: 'linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)',
+                            boxShadow: '0 4px 12px rgba(30, 64, 175, 0.3)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              border: 'none'
+                            }}>
+                              <AssessmentIcon sx={{ color: 'white', fontSize: 20 }} />
+                            </Box>
+                            Bericht-Generator
+                          </Typography>
+                          <KontoblattGenerator
+                            customer={selectedCustomer}
+                            invoices={invoices}
+                            filters={filters}
+                          />
+                        </Box>
+                      </Card>
+                    </motion.div>
+                  )}
+                </>
+              )}
+
+              {/* Other pages can be added here */}
+              {currentPage === 'customers' && (
+                <Alert severity="info">
+                  Customer Management - This page is under development.
+                </Alert>
+              )}
+
+              {currentPage === 'invoices' && (
+                <Alert severity="info">
+                  Invoice Management - This page is under development.
+                </Alert>
+              )}
+
+              {currentPage === 'analytics' && (
+                <Alert severity="info">
+                  Analytics - This page is under development.
+                </Alert>
+              )}
+
+              {currentPage === 'settings' && (
+                <Alert severity="info">
+                  Settings - This page is under development.
+                </Alert>
               )}
             </motion.div>
           </AnimatePresence>
