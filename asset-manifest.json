@@ -1,16 +1,16 @@
 {
   "files": {
-    "main.js": "/kontoblatt/static/js/main.4728aa45.js",
+    "main.js": "/kontoblatt/static/js/main.feb7c59d.js",
     "static/js/239.80cc2acc.chunk.js": "/kontoblatt/static/js/239.80cc2acc.chunk.js",
     "static/js/213.1329ee46.chunk.js": "/kontoblatt/static/js/213.1329ee46.chunk.js",
     "static/js/455.f2b8aaaf.chunk.js": "/kontoblatt/static/js/455.f2b8aaaf.chunk.js",
     "index.html": "/kontoblatt/index.html",
-    "main.4728aa45.js.map": "/kontoblatt/static/js/main.4728aa45.js.map",
+    "main.feb7c59d.js.map": "/kontoblatt/static/js/main.feb7c59d.js.map",
     "239.80cc2acc.chunk.js.map": "/kontoblatt/static/js/239.80cc2acc.chunk.js.map",
     "213.1329ee46.chunk.js.map": "/kontoblatt/static/js/213.1329ee46.chunk.js.map",
     "455.f2b8aaaf.chunk.js.map": "/kontoblatt/static/js/455.f2b8aaaf.chunk.js.map"
   },
   "entrypoints": [
-    "static/js/main.4728aa45.js"
+    "static/js/main.feb7c59d.js"
   ]
 }
